@@ -1,5 +1,5 @@
 {
-  "name": "allow-weechat-znc",
+  "name": "allow-always-weechat-znc",
   "description": "WeeChat -> ZNC bouncer on a local/private network address, TCP only",
   "enabled": true,
   "precedence": false,
