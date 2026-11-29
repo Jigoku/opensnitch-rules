@@ -1,0 +1,29 @@
+{
+  "name": "allow-always-pacman",
+  "description": "pacman -> mirrors on 80/443 only (no user.id: runs as root / alpm download user)",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "data": "",
+    "sensitive": false,
+    "list": [
+      {
+        "type": "simple",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "/usr/bin/pacman"
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.port",
+        "sensitive": false,
+        "data": "^(80|443)$"
+      }
+    ]
+  }
+}
