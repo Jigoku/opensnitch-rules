@@ -1,21 +1,41 @@
 {
   "name": "allow-always-wallhaven-wallpaper-reborn",
   "description": "Wallhaven Wallpaper Reborn plasma plugin (plasmashell + curl download)",
-  "action": "allow",
-  "duration": "always",
   "enabled": true,
   "precedence": false,
   "nolog": false,
+  "action": "allow",
+  "duration": "always",
   "operator": {
-    "operand": "list",
     "type": "list",
+    "operand": "list",
     "data": "",
     "sensitive": false,
     "list": [
-      { "operand": "process.path", "type": "regexp", "data": "^/usr/bin/(plasmashell|curl)$", "sensitive": false },
-      { "operand": "dest.host", "type": "regexp", "data": "^(.*\\.)?wallhaven\\.cc$", "sensitive": false },
-      { "operand": "dest.port", "type": "simple", "data": "443", "sensitive": false },
-      { "operand": "user.id", "type": "simple", "data": "1000", "sensitive": false }
+      {
+        "type": "regexp",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "^/usr/bin/(plasmashell|curl)$"
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.host",
+        "sensitive": false,
+        "data": "^(.*\\.)?wallhaven\\.cc$"
+      },
+      {
+        "type": "simple",
+        "operand": "dest.port",
+        "sensitive": false,
+        "data": "443"
+      },
+      {
+        "type": "regexp",
+        "operand": "user.id",
+        "sensitive": false,
+        "data": "^[0-9]{4,}$"
+      }
     ]
   }
 }
