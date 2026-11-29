@@ -1,0 +1,41 @@
+{
+  "name": "allow-kdeconnectd",
+  "description": "KDE Connect daemon -> LAN devices only, ports 1716-1764 (discovery + pairing + transfers)",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "data": "",
+    "sensitive": false,
+    "list": [
+      {
+        "type": "regexp",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "^/usr/(bin|lib|lib64|libexec)(/[^/]+)*/kdeconnectd$"
+      },
+      {
+        "type": "regexp",
+        "operand": "user.id",
+        "sensitive": false,
+        "data": "^[0-9]{4,}$"
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.port",
+        "sensitive": false,
+        "data": "^(171[6-9]|17[2-5][0-9]|176[0-4])$"
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.ip",
+        "sensitive": false,
+        "data": "^(10\\.|192\\.168\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.|169\\.254\\.|255\\.255\\.255\\.255$|f[cd][0-9a-f]{2}:|fe80:)"
+      }
+    ]
+  }
+}
