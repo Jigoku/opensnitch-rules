@@ -1,5 +1,5 @@
 {
-  "name": "allow-discord",
+  "name": "allow-always-discord",
   "description": "Allow Discord (uid 1000) to reach specific Discord and Spotify hosts on port 443",
   "enabled": true,
   "precedence": false,
