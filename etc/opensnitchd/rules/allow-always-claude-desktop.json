@@ -34,7 +34,7 @@
         "type": "regexp",
         "operand": "dest.host",
         "sensitive": false,
-        "data": "^((.+\\.)?(anthropic\\.com|claude\\.ai)|frame\\.claudeusercontent\\.com)$"
+        "data": "^((.+\\.)?(anthropic\\.com|claude\\.ai|claude\\.com)|frame\\.claudeusercontent\\.com)$"
       }
     ]
   }
