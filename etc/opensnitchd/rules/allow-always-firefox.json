@@ -1,0 +1,35 @@
+{
+  "name": "allow-always-firefox",
+  "description": "Firefox -> web (80/443 TCP + 443 UDP/QUIC) and DNS-over-TLS (853) only",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "data": "",
+    "sensitive": false,
+    "list": [
+      {
+        "type": "regexp",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "^/usr/lib/firefox/firefox$"
+      },
+      {
+        "type": "regexp",
+        "operand": "user.id",
+        "sensitive": false,
+        "data": "^[0-9]{4,}$"
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.port",
+        "sensitive": false,
+        "data": "^(80|443|853)$"
+      }
+    ]
+  }
+}
