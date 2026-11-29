@@ -1,0 +1,41 @@
+{
+  "name": "allow-weechat-znc",
+  "description": "WeeChat -> ZNC bouncer on a local/private network address, TCP only",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "data": "",
+    "sensitive": false,
+    "list": [
+      {
+        "type": "simple",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "/usr/bin/weechat"
+      },
+      {
+        "type": "simple",
+        "operand": "protocol",
+        "sensitive": false,
+        "data": "tcp"
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.ip",
+        "sensitive": false,
+        "data": "^(127\\.|10\\.|192\\.168\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.)"
+      },
+      {
+        "type": "regexp",
+        "operand": "user.id",
+        "sensitive": false,
+        "data": "^[0-9]{4,}$"
+      }
+    ]
+  }
+}
