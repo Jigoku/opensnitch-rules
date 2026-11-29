@@ -1,0 +1,15 @@
+{
+  "name": "deny-legacy-ports",
+  "description": "Deny telnet, tftp, rsh/rlogin and RDP outbound",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "deny",
+  "duration": "always",
+  "operator": {
+    "type": "regexp",
+    "operand": "dest.port",
+    "sensitive": false,
+    "data": "^(23|69|513|514|3389)$"
+  }
+}
