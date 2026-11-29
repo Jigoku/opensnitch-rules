@@ -18,17 +18,17 @@
         "sensitive": false,
         "data": "^/home/[^/]+/\\.config/discord/app-[0-9.]+/Discord$"
       },
-      {
+      { 
         "type": "regexp",
         "operand": "user.id",
         "sensitive": false,
         "data": "^[0-9]{4,}$"
       },
       {
-        "type": "simple",
+        "type": "regexp",
         "operand": "dest.port",
         "sensitive": false,
-        "data": "443"
+        "data": "^(443|2096)$"
       }
     ]
   }
