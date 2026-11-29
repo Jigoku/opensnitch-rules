@@ -1,5 +1,5 @@
 {
-  "name": "allow-discord",
+  "name": "allow-always-discord",
   "description": "Allow Discord to reach specific Discord and Spotify hosts on port 443",
   "enabled": true,
   "precedence": false,
@@ -34,7 +34,7 @@
         "type": "regexp",
         "operand": "dest.host",
         "sensitive": false,
-        "data": "^(updates\\.discord\\.com|cdn\\.discordapp\\.com|discord\\.com|gateway\\.discord\\.gg|media\\.discordapp\\.net|api\\.spotify\\.com)$"
+        "data": "^((.+\\.)?(discord\\.com|discordapp\\.com|discordapp\\.net|discord\\.gg)|api\\.spotify\\.com)$"
       }
     ]
   }
