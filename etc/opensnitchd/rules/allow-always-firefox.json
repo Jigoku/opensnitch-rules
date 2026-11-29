@@ -1,6 +1,6 @@
 {
   "name": "allow-always-firefox",
-  "description": "Firefox -> web (80/443 TCP + 443 UDP/QUIC) and DNS-over-TLS (853) only",
+  "description": "Firefox -> web ports (80/443/853) plus any high port (1000+); low ports like FTP/SSH/SMTP still prompt",
   "enabled": true,
   "precedence": false,
   "nolog": false,
@@ -28,7 +28,7 @@
         "type": "regexp",
         "operand": "dest.port",
         "sensitive": false,
-        "data": "^(80|443|853)$"
+        "data": "^(80|443|853|[0-9]{4,5})$"
       }
     ]
   }
