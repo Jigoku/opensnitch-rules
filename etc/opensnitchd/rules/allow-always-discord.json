@@ -1,6 +1,6 @@
 {
-  "name": "allow-always-discord",
-  "description": "Allow Discord (uid 1000) to reach specific Discord and Spotify hosts on port 443",
+  "name": "allow-discord",
+  "description": "Allow Discord to reach specific Discord and Spotify hosts on port 443",
   "enabled": true,
   "precedence": false,
   "nolog": false,
@@ -9,20 +9,20 @@
   "operator": {
     "type": "list",
     "operand": "list",
-    "sensitive": false,
     "data": "",
+    "sensitive": false,
     "list": [
       {
         "type": "regexp",
         "operand": "process.path",
         "sensitive": false,
-        "data": "^/home/ricky/\\.config/discord/app-[0-9.]+/Discord$"
+        "data": "^/home/[^/]+/\\.config/discord/app-[0-9.]+/Discord$"
       },
       {
-        "type": "simple",
+        "type": "regexp",
         "operand": "user.id",
         "sensitive": false,
-        "data": "1000"
+        "data": "^[0-9]{4,}$"
       },
       {
         "type": "simple",
