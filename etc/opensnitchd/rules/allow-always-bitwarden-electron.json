@@ -42,10 +42,10 @@
         "data": "443"
       },
       {
-        "type": "simple",
+        "type": "regexp",
         "operand": "user.id",
         "sensitive": false,
-        "data": "1000"
+        "data": "^[0-9]{4,}$"
       }
     ]
   }
