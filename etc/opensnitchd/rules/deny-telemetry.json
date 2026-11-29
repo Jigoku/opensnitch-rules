@@ -1,0 +1,15 @@
+{
+  "name": "deny-telemetry",
+  "description": "Deny common telemetry/crash-reporting hosts for every process",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "deny",
+  "duration": "always",
+  "operator": {
+    "type": "regexp",
+    "operand": "dest.host",
+    "sensitive": false,
+    "data": "(^|\\.)(events\\.data\\.microsoft\\.com|vortex\\.data\\.microsoft\\.com|dc\\.services\\.visualstudio\\.com|default\\.exp-tas\\.com|telemetry\\.mozilla\\.org|sentry\\.io|app-measurement\\.com|crashlytics\\.com)$"
+  }
+}
