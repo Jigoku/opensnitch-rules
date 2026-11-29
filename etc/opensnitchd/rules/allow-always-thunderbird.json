@@ -1,0 +1,35 @@
+{
+  "name": "allow-always-thunderbird",
+  "description": "Thunderbird -> mail ports (IMAP/SMTP/POP3 TLS), web (80/443) and local DNS (53)",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "data": "",
+    "sensitive": false,
+    "list": [
+      {
+        "type": "simple",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "/usr/lib/thunderbird/thunderbird"
+      },
+      {
+        "type": "regexp",
+        "operand": "user.id",
+        "sensitive": false,
+        "data": "^[0-9]{4,}$"
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.port",
+        "sensitive": false,
+        "data": "^(25|53|80|110|143|443|465|587|993|995)$"
+      }
+    ]
+  }
+}
