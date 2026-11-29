@@ -1,6 +1,6 @@
 {
-  "name": "allow-always-firefox",
-  "description": "Firefox -> web ports (80/443/853) plus any high port (1000+); low ports like FTP/SSH/SMTP still prompt",
+  "name": "allow-always-firefox-localhost",
+  "description": "Firefox -> loopback only, any port",
   "enabled": true,
   "precedence": false,
   "nolog": false,
@@ -26,9 +26,9 @@
       },
       {
         "type": "regexp",
-        "operand": "dest.port",
+        "operand": "dest.ip",
         "sensitive": false,
-        "data": "^(80|443|853|[0-9]{4,5})$"
+        "data": "^(127\\.[0-9.]+|::1)$"
       }
     ]
   }
