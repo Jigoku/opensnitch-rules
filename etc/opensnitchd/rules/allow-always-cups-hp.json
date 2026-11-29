@@ -1,0 +1,29 @@
+{
+  "name": "allow-always-cups-hp",
+  "description": "CUPS HP backend (hp-plugin/HPLIP) -> printers on 192.168.0.0/24 only",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "data": "",
+    "sensitive": false,
+    "list": [
+      {
+        "type": "simple",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "/usr/lib/cups/backend/hp"
+      },
+      {
+        "type": "network",
+        "operand": "dest.network",
+        "sensitive": false,
+        "data": "192.168.0.0/24"
+      }
+    ]
+  }
+}
