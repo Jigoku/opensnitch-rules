@@ -1,0 +1,29 @@
+{
+  "name": "allow-always-steam",
+  "description": "Steam client, web helper and runtime helpers -> anywhere (process + user only)",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "data": "",
+    "sensitive": false,
+    "list": [
+      {
+        "type": "regexp",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "^/home/[^/]+/\\.local/share/Steam/(ubuntu12_32|ubuntu12_64|steamrt64)/.+$"
+      },
+      {
+        "type": "regexp",
+        "operand": "user.id",
+        "sensitive": false,
+        "data": "^[0-9]{4,}$"
+      }
+    ]
+  }
+}
