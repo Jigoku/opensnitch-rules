@@ -1,6 +1,6 @@
 {
   "name": "allow-always-discord",
-  "description": "Discord -> any host on port 443 (TCP + UDP/QUIC); bare-IP connections included",
+  "description": "Discord -> any host on 443 and Cloudflare alt-HTTPS ports (2053/2083/2087/2096/8443), TCP + UDP/QUIC; bare-IP connections included",
   "enabled": true,
   "precedence": false,
   "nolog": false,
@@ -18,7 +18,7 @@
         "sensitive": false,
         "data": "^/home/[^/]+/\\.config/discord/app-[0-9.]+/Discord$"
       },
-      { 
+      {
         "type": "regexp",
         "operand": "user.id",
         "sensitive": false,
@@ -28,7 +28,7 @@
         "type": "regexp",
         "operand": "dest.port",
         "sensitive": false,
-        "data": "^(443|2096)$"
+        "data": "^(443|2053|2083|2087|2096|8443)$"
       }
     ]
   }
