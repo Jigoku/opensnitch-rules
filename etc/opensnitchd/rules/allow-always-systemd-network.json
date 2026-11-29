@@ -1,0 +1,29 @@
+{
+  "name": "allow-always-systemd-network",
+  "description": "systemd-resolved (DNS/DoT/mDNS/LLMNR) + systemd-timesyncd (NTP) -> DNS, NTP, DoT, mDNS and LLMNR ports only",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "data": "",
+    "sensitive": false,
+    "list": [
+      {
+        "type": "regexp",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "^/usr/lib/systemd/systemd-(resolved|timesyncd)$"
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.port",
+        "sensitive": false,
+        "data": "^(53|123|853|5353|5355)$"
+      }
+    ]
+  }
+}
