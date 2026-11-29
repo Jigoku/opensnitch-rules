@@ -1,0 +1,52 @@
+{
+  "name": "allow-always-bitwarden-electron",
+  "description": "Bitwarden desktop network service -> *.bitwarden.com, bitwarden.net CDN/icons and HIBP password check only",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "data": "",
+    "list": [
+      {
+        "type": "regexp",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "^/usr/lib/electron[0-9]+/electron$"
+      },
+      {
+        "type": "regexp",
+        "operand": "process.command",
+        "sensitive": false,
+        "data": "--utility-sub-type=network\\.mojom\\.NetworkService"
+      },
+      {
+        "type": "regexp",
+        "operand": "process.command",
+        "sensitive": false,
+        "data": "--user-data-dir=/home/ricky/\\.config/Bitwarden( |$)"
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.host",
+        "sensitive": false,
+        "data": "^((.+\\.)?bitwarden\\.com|icons\\.bitwarden\\.net|cdn\\.bitwarden\\.net|api\\.pwnedpasswords\\.com)$"
+      },
+      {
+        "type": "simple",
+        "operand": "dest.port",
+        "sensitive": false,
+        "data": "443"
+      },
+      {
+        "type": "simple",
+        "operand": "user.id",
+        "sensitive": false,
+        "data": "1000"
+      }
+    ]
+  }
+}
