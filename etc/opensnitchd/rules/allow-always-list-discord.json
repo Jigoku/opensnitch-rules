@@ -1,0 +1,41 @@
+{
+  "name": "allow-discord",
+  "description": "Allow Discord (uid 1000) to reach specific Discord and Spotify hosts on port 443",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "sensitive": false,
+    "data": "",
+    "list": [
+      {
+        "type": "regexp",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "^/home/ricky/\\.config/discord/app-[0-9.]+/Discord$"
+      },
+      {
+        "type": "simple",
+        "operand": "user.id",
+        "sensitive": false,
+        "data": "1000"
+      },
+      {
+        "type": "simple",
+        "operand": "dest.port",
+        "sensitive": false,
+        "data": "443"
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.host",
+        "sensitive": false,
+        "data": "^(updates\\.discord\\.com|cdn\\.discordapp\\.com|discord\\.com|gateway\\.discord\\.gg|media\\.discordapp\\.net|api\\.spotify\\.com)$"
+      }
+    ]
+  }
+}
