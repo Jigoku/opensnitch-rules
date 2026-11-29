@@ -1,6 +1,6 @@
 {
   "name": "allow-always-firefox",
-  "description": "Firefox -> web ports (80/443/853) plus any high port (1000+); low ports like FTP/SSH/SMTP still prompt",
+  "description": "Firefox -> any port, any protocol (process + user only)",
   "enabled": true,
   "precedence": false,
   "nolog": false,
@@ -23,12 +23,6 @@
         "operand": "user.id",
         "sensitive": false,
         "data": "^[0-9]{4,}$"
-      },
-      {
-        "type": "regexp",
-        "operand": "dest.port",
-        "sensitive": false,
-        "data": "^(80|443|853|[0-9]{4,5})$"
       }
     ]
   }
