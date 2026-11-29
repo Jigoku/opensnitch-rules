@@ -1,0 +1,41 @@
+{
+  "name": "allow-always-kioworker-weather",
+  "description": "KDE weather widget (kioworker) -> BBC Weather and Environment Canada on 443 only",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "data": "",
+    "sensitive": false,
+    "list": [
+      {
+        "type": "simple",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "/usr/lib/kf6/kioworker"
+      },
+      {
+        "type": "regexp",
+        "operand": "user.id",
+        "sensitive": false,
+        "data": "^[0-9]{4,}$"
+      },
+      {
+        "type": "simple",
+        "operand": "dest.port",
+        "sensitive": false,
+        "data": "443"
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.host",
+        "sensitive": false,
+        "data": "^(open\\.live\\.bbc\\.co\\.uk|weather-broker-cdn\\.api\\.bbci\\.co\\.uk|dd\\.weather\\.gc\\.ca)$"
+      }
+    ]
+  }
+}
