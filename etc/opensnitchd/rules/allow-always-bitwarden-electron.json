@@ -27,7 +27,7 @@
         "type": "regexp",
         "operand": "process.command",
         "sensitive": false,
-        "data": "--user-data-dir=/home/ricky/\\.config/Bitwarden( |$)"
+        "data": "--user-data-dir=/home/[^/]+/\\.config/Bitwarden( |$)"
       },
       {
         "type": "regexp",
