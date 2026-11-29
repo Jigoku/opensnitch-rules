@@ -1,6 +1,6 @@
 {
   "name": "allow-always-discord",
-  "description": "Allow Discord to reach specific Discord and Spotify hosts on port 443",
+  "description": "Discord -> any host on port 443 (TCP + UDP/QUIC); bare-IP connections included",
   "enabled": true,
   "precedence": false,
   "nolog": false,
@@ -29,12 +29,6 @@
         "operand": "dest.port",
         "sensitive": false,
         "data": "443"
-      },
-      {
-        "type": "regexp",
-        "operand": "dest.host",
-        "sensitive": false,
-        "data": "^((.+\\.)?(discord\\.com|discordapp\\.com|discordapp\\.net|discord\\.gg)|api\\.spotify\\.com)$"
       }
     ]
   }
