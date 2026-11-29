@@ -1,6 +1,6 @@
 {
-  "name": "allow-always-dirmngr",
-  "description": "GnuPG dirmngr -> loopback only (local DNS stub / local proxy)",
+  "name": "allow-always-dirmngr-loopback",
+  "description": "dirmngr -> loopback only (local DNS stub / local proxy), root or user",
   "enabled": true,
   "precedence": false,
   "nolog": false,
