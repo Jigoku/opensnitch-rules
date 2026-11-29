@@ -1,15 +1,18 @@
 {
+  "created": "2026-11-29T18:48:51Z",
+  "updated": "2026-11-29T18:48:51Z",
   "name": "deny-suspicious-paths",
   "description": "Deny network access for binaries running from /dev/shm, /var/tmp or memfd",
-  "enabled": true,
-  "precedence": false,
-  "nolog": false,
   "action": "deny",
   "duration": "always",
   "operator": {
-    "type": "regexp",
     "operand": "process.path",
-    "sensitive": false,
-    "data": "^(/dev/shm/|/var/tmp/|/memfd:)"
-  }
+    "data": "^(/dev/shm/|/var/tmp/|/memfd:)",
+    "type": "regexp",
+    "list": [],
+    "sensitive": false
+  },
+  "enabled": true,
+  "precedence": false,
+  "nolog": false
 }

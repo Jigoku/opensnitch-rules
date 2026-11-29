@@ -1,6 +1,6 @@
 {
   "name": "allow-always-jagex-launcher",
-  "description": "Jagex official launcher (AppImage) -> runescape.com, jagex.com, cloudflare.com, googleapis.com, google.com, typekit.net on 443 only",
+  "description": "Jagex official launcher (AppImage) -> runescape.com, jagex.com, cloudflare.com (incl. STUN 3478), googleapis.com, google.com, typekit.net on 443/3478 only",
   "enabled": true,
   "precedence": false,
   "nolog": false,
@@ -25,10 +25,10 @@
         "data": "^[0-9]{4,}$"
       },
       {
-        "type": "simple",
+        "type": "regexp",
         "operand": "dest.port",
         "sensitive": false,
-        "data": "443"
+        "data": "^(443|3478)$"
       },
       {
         "type": "regexp",
