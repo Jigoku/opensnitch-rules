@@ -1,0 +1,41 @@
+{
+  "name": "allow-always-claude-desktop",
+  "description": "Claude Desktop -> anthropic.com, claude.ai and frame.claudeusercontent.com on 443 only",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "data": "",
+    "sensitive": false,
+    "list": [
+      {
+        "type": "simple",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "/usr/lib/claude-desktop/claude-desktop"
+      },
+      {
+        "type": "regexp",
+        "operand": "user.id",
+        "sensitive": false,
+        "data": "^[0-9]{4,}$"
+      },
+      {
+        "type": "simple",
+        "operand": "dest.port",
+        "sensitive": false,
+        "data": "443"
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.host",
+        "sensitive": false,
+        "data": "^((.+\\.)?(anthropic\\.com|claude\\.ai)|frame\\.claudeusercontent\\.com)$"
+      }
+    ]
+  }
+}
