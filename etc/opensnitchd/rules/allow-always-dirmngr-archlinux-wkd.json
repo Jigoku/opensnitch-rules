@@ -1,0 +1,41 @@
+{
+  "name": "allow-always-dirmngr-archlinux-wkd",
+  "description": "dirmngr (archlinux-keyring WKD sync, runs as root) -> Arch keyring hosts only, DNS + HTTPS",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "data": "",
+    "sensitive": false,
+    "list": [
+      {
+        "type": "simple",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "/usr/bin/dirmngr"
+      },
+      {
+        "type": "simple",
+        "operand": "user.id",
+        "sensitive": false,
+        "data": "0"
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.host",
+        "sensitive": false,
+        "data": "^((_openpgpkey\\._tcp|openpgpkey)\\.)?(master-key\\.)?archlinux\\.org$"
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.port",
+        "sensitive": false,
+        "data": "^(53|443)$"
+      }
+    ]
+  }
+}
