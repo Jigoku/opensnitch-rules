@@ -1,0 +1,35 @@
+{
+  "name": "allow-always-speech-dispatcher",
+  "description": "speech-dispatcher + sd_festival (Firefox text-to-speech) -> loopback only",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "data": "",
+    "sensitive": false,
+    "list": [
+      {
+        "type": "regexp",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "^/usr/(bin/speech-dispatcher|lib/speech-dispatcher/speech-dispatcher-modules/sd_[a-z0-9_]+)$"
+      },
+      {
+        "type": "regexp",
+        "operand": "user.id",
+        "sensitive": false,
+        "data": "^[0-9]{4,}$"
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.ip",
+        "sensitive": false,
+        "data": "^(127\\.[0-9.]+|::1)$"
+      }
+    ]
+  }
+}
