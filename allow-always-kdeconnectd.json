@@ -1,6 +1,6 @@
 {
-  "name": "allow-always-redeclipse-localhost",
-  "description": "Red Eclipse -> loopback only (local server / internal connections), any port",
+  "name": "allow-always-kdeconnectd",
+  "description": "KDE Connect daemon -> LAN devices only, ports 1716-1764 (discovery, pairing, transfers) + mDNS 5353",
   "enabled": true,
   "precedence": false,
   "nolog": false,
@@ -16,7 +16,7 @@
         "type": "regexp",
         "operand": "process.path",
         "sensitive": false,
-        "data": "^/home/[^/]+/devel/redeclipse-base/bin/amd64/redeclipse_linux$"
+        "data": "^/usr/(bin|lib|lib64|libexec)(/[^/]+)*/kdeconnectd$"
       },
       {
         "type": "regexp",
@@ -26,9 +26,15 @@
       },
       {
         "type": "regexp",
+        "operand": "dest.port",
+        "sensitive": false,
+        "data": "^(171[6-9]|17[2-5][0-9]|176[0-4]|5353)$"
+      },
+      {
+        "type": "regexp",
         "operand": "dest.ip",
         "sensitive": false,
-        "data": "^(127\\.[0-9.]+|::1)$"
+        "data": "^(10\\.|192\\.168\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.|169\\.254\\.|255\\.255\\.255\\.255$|224\\.0\\.0\\.251$|f[cd][0-9a-f]{2}:|fe80:|ff02::fb$)"
       }
     ]
   }

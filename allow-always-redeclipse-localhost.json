@@ -1,0 +1,40 @@
+{
+  "created": "2026-11-29T15:50:24Z",
+  "updated": "2026-11-29T15:50:24Z",
+  "name": "allow-always-redeclipse-localhost",
+  "description": "Red Eclipse -\u003e loopback only (local server / internal connections), any port",
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "operand": "list",
+    "data": "",
+    "type": "list",
+    "list": [
+      {
+        "operand": "process.path",
+        "data": "^/home/[^/]+/devel/redeclipse-base/bin/amd64/redeclipse_linux$",
+        "type": "regexp",
+        "list": null,
+        "sensitive": false
+      },
+      {
+        "operand": "user.id",
+        "data": "^[0-9]{4,}$",
+        "type": "regexp",
+        "list": null,
+        "sensitive": false
+      },
+      {
+        "operand": "dest.ip",
+        "data": "^(127\\.[0-9.]+|::1)$",
+        "type": "regexp",
+        "list": null,
+        "sensitive": false
+      }
+    ],
+    "sensitive": false
+  },
+  "enabled": false,
+  "precedence": false,
+  "nolog": false
+}

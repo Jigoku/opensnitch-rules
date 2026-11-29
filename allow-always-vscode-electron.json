@@ -1,5 +1,5 @@
 {
-  "name": "allow-vscode-electron",
+  "name": "allow-always-vscode-electron",
   "description": "VS Code (Code - OSS) electron -> github.com, githubcopilot.com, main.vscode-cdn.net, open-vsx.org, openvsx.eclipsecontent.org, www.githubstatus.com on 443 only",
   "enabled": true,
   "precedence": false,
