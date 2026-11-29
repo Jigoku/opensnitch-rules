@@ -1,0 +1,46 @@
+{
+  "name": "allow-vscode-electron",
+  "description": "VS Code (Code - OSS) electron -> github.com, githubcopilot.com, main.vscode-cdn.net, open-vsx.org, openvsx.eclipsecontent.org, www.githubstatus.com on 443 only",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "data": "",
+    "list": [
+      {
+        "type": "regexp",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "^/usr/lib/electron[0-9]+/electron$"
+      },
+      {
+        "type": "regexp",
+        "operand": "process.command",
+        "sensitive": false,
+        "data": "(/usr/lib/code/|--user-data-dir=/home/[^/]+/\\.config/Code( - OSS)?( |$))"
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.host",
+        "sensitive": false,
+        "data": "(^|\\.)(github\\.com|githubcopilot\\.com)$|^(main\\.vscode-cdn\\.net|open-vsx\\.org|openvsx\\.eclipsecontent\\.org|www\\.githubstatus\\.com)$"
+      },
+      {
+        "type": "simple",
+        "operand": "dest.port",
+        "sensitive": false,
+        "data": "443"
+      },
+      {
+        "type": "regexp",
+        "operand": "user.id",
+        "sensitive": false,
+        "data": "^[0-9]{4,}$"
+      }
+    ]
+  }
+}
