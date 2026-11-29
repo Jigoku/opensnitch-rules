@@ -1,0 +1,35 @@
+{
+  "name": "allow-always-runelite",
+  "description": "RuneLite (AppImage) -> web (80/443) and RuneScape game ports (43594, 43595) plus any 5-digit port",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "data": "",
+    "sensitive": false,
+    "list": [
+      {
+        "type": "regexp",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "^/tmp/\\.mount_runeli[a-zA-Z0-9]{6,7}/.*runelite$"
+      },
+      {
+        "type": "regexp",
+        "operand": "user.id",
+        "sensitive": false,
+        "data": "^[0-9]{4,}$"
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.port",
+        "sensitive": false,
+        "data": "^(80|443|[0-9]{5})$"
+      }
+    ]
+  }
+}
