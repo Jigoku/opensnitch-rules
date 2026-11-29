@@ -20,12 +20,6 @@
       },
       {
         "type": "regexp",
-        "operand": "user.id",
-        "sensitive": false,
-        "data": "^[0-9]{4,}$"
-      },
-      {
-        "type": "regexp",
         "operand": "dest.ip",
         "sensitive": false,
         "data": "^(127\\.[0-9.]+|::1)$"
