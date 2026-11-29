@@ -1,0 +1,41 @@
+{
+  "name": "allow-always-steam-hosts",
+  "description": "Steam client + web helper -> Valve hostnames on 80/443 only",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "data": "",
+    "sensitive": false,
+    "list": [
+      {
+        "type": "regexp",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "^/home/[^/]+/\\.local/share/Steam/ubuntu12_(32|64)/(steam|steamwebhelper)$"
+      },
+      {
+        "type": "regexp",
+        "operand": "user.id",
+        "sensitive": false,
+        "data": "^[0-9]{4,}$"
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.port",
+        "sensitive": false,
+        "data": "^(80|443)$"
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.host",
+        "sensitive": false,
+        "data": "(^|\\.)(steampowered\\.com|steamcommunity\\.com|steamstatic\\.com|steamcontent\\.com|steamserver\\.net|steamusercontent\\.com|valvesoftware\\.com)$"
+      }
+    ]
+  }
+}
