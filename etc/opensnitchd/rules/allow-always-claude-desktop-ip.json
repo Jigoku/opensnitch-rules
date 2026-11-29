@@ -1,0 +1,41 @@
+{
+  "name": "allow-always-claude-desktop-ip",
+  "description": "Claude Desktop -> Anthropic's own range 160.79.104.0/21 on 443 (TCP + UDP/QUIC), bare-IP connections",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "data": "",
+    "sensitive": false,
+    "list": [
+      {
+        "type": "simple",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "/usr/lib/claude-desktop/claude-desktop"
+      },
+      {
+        "type": "regexp",
+        "operand": "user.id",
+        "sensitive": false,
+        "data": "^[0-9]{4,}$"
+      },
+      {
+        "type": "simple",
+        "operand": "dest.port",
+        "sensitive": false,
+        "data": "443"
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.ip",
+        "sensitive": false,
+        "data": "^160\\.79\\.(10[4-9]|11[01])\\.[0-9]{1,3}$"
+      }
+    ]
+  }
+}
