@@ -2,7 +2,7 @@
   "created": "2026-11-29T15:50:24Z",
   "updated": "2026-11-29T15:50:24Z",
   "name": "allow-always-redeclipse-localhost",
-  "description": "Red Eclipse -\u003e loopback only (local server / internal connections), any port",
+  "description": "Red Eclipse -> loopback only (local server / internal connections), any port",
   "action": "allow",
   "duration": "always",
   "operator": {
