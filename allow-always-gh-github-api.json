@@ -1,0 +1,40 @@
+{
+  "created": "2026-12-01T17:40:00Z",
+  "updated": "2026-12-01T17:40:00Z",
+  "name": "always-allow-gh-github-api",
+  "description": "gh CLI (spawned by ChatGPT desktop for 'gh auth status') to api.github.com only",
+  "action": "allow",
+  "duration": "always",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "sensitive": false,
+    "data": "",
+    "list": [
+      {
+        "type": "simple",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "/usr/bin/gh",
+        "list": null
+      },
+      {
+        "type": "simple",
+        "operand": "dest.host",
+        "sensitive": false,
+        "data": "api.github.com",
+        "list": null
+      },
+      {
+        "type": "simple",
+        "operand": "dest.port",
+        "sensitive": false,
+        "data": "443",
+        "list": null
+      }
+    ]
+  }
+}
