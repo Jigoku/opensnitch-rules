@@ -1,0 +1,40 @@
+{
+  "created": "2026-12-01T17:40:00Z",
+  "updated": "2026-12-01T17:40:00Z",
+  "name": "always-allow-chatgpt-desktop-dns",
+  "description": "ChatGPT desktop app (ChatGPT + bundled codex): DNS lookups via systemd-resolved stub",
+  "action": "allow",
+  "duration": "always",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "sensitive": false,
+    "data": "",
+    "list": [
+      {
+        "type": "regexp",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "^/usr/lib/chatgpt/",
+        "list": null
+      },
+      {
+        "type": "simple",
+        "operand": "dest.ip",
+        "sensitive": false,
+        "data": "127.0.0.53",
+        "list": null
+      },
+      {
+        "type": "simple",
+        "operand": "dest.port",
+        "sensitive": false,
+        "data": "53",
+        "list": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "created": "2026-12-01T17:40:00Z",
+  "updated": "2026-12-01T17:40:00Z",
+  "name": "always-allow-chatgpt-desktop-net",
+  "description": "ChatGPT desktop app (ChatGPT + bundled codex): OpenAI hosts plus the Chromium/Electron background hosts seen in prompts (Google update/connectivity, Cloudflare NEL)",
+  "action": "allow",
+  "duration": "always",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "operator": {
+    "type": "list",
+    "operand": "list",
+    "sensitive": false,
+    "data": "",
+    "list": [
+      {
+        "type": "regexp",
+        "operand": "process.path",
+        "sensitive": false,
+        "data": "^/usr/lib/chatgpt/",
+        "list": null
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.host",
+        "sensitive": false,
+        "data": "^(.*\\.)?(openai\\.com|chatgpt\\.com|chatgpt\\.site|chatgpt-team\\.site|clients2\\.google\\.com|update\\.googleapis\\.com|nel\\.cloudflare\\.com)$",
+        "list": null
+      },
+      {
+        "type": "regexp",
+        "operand": "dest.port",
+        "sensitive": false,
+        "data": "^(80|443)$",
+        "list": null
+      }
+    ]
+  }
+}
