@@ -1,0 +1,15 @@
+{
+  "name": "deny-facebook-meta-instagram",
+  "description": "Block all connections, from any process on any port, to Facebook, Instagram, Meta, WhatsApp and Threads domains (incl. subdomains)",
+  "enabled": true,
+  "precedence": true,
+  "nolog": false,
+  "action": "deny",
+  "duration": "always",
+  "operator": {
+    "type": "regexp",
+    "operand": "dest.host",
+    "sensitive": false,
+    "data": "^(.*\\.)?(facebook\\.com|facebook\\.net|fb\\.com|fb\\.me|fb\\.watch|fbcdn\\.net|fbsbx\\.com|fbpigeon\\.com|facebookcorewwwi\\.onion|instagram\\.com|cdninstagram\\.com|instagr\\.am|ig\\.me|meta\\.com|meta\\.ai|metastatus\\.com|metacdn\\.com|threads\\.net|threads\\.com|whatsapp\\.com|whatsapp\\.net|wa\\.me|oculus\\.com|oculuscdn\\.com|messenger\\.com|m\\.me)$"
+  }
+}
