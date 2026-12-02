@@ -1,6 +1,6 @@
 {
   "name": "allow-always-claude-desktop",
-  "description": "Claude Desktop -> anthropic.com, claude.ai and frame.claudeusercontent.com on 443 only",
+  "description": "Claude Desktop -> anthropic.com, claude.ai, claude.com, frame.claudeusercontent.com and www.google.com on 443 only",
   "enabled": true,
   "precedence": false,
   "nolog": false,
@@ -34,7 +34,7 @@
         "type": "regexp",
         "operand": "dest.host",
         "sensitive": false,
-        "data": "^((.+\\.)?(anthropic\\.com|claude\\.ai|claude\\.com)|frame\\.claudeusercontent\\.com)$"
+        "data": "^((.+\\.)?(anthropic\\.com|claude\\.ai|claude\\.com)|frame\\.claudeusercontent\\.com|www\\.google\\.com)$"
       }
     ]
   }
