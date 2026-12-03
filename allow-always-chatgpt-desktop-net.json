@@ -1,6 +1,6 @@
 {
   "name": "allow-always-chatgpt-desktop-net",
-  "description": "ChatGPT desktop app -> OpenAI hosts plus Chromium/Electron background hosts (Google www/accounts/update/safebrowsing/connectivity, Cloudflare NEL) on 80/443 only",
+  "description": "ChatGPT desktop app -> OpenAI hosts plus Chromium/Electron background hosts (Google www/accounts/update/safebrowsing/connectivity, Cloudflare NEL, gvt1.com) on 80/443 only",
   "enabled": true,
   "precedence": false,
   "nolog": false,
@@ -28,7 +28,7 @@
         "type": "regexp",
         "operand": "dest.host",
         "sensitive": false,
-        "data": "^(.*\\.)?(openai\\.com|chatgpt\\.com|chatgpt\\.site|chatgpt-team\\.site|accounts\\.google\\.com|www\\.google\\.com|clients2\\.google\\.com|update\\.googleapis\\.com|safebrowsing\\.googleapis\\.com|nel\\.cloudflare\\.com)$"
+        "data": "^(.*\\.)?(openai\\.com|chatgpt\\.com|chatgpt\\.site|chatgpt-team\\.site|accounts\\.google\\.com|www\\.google\\.com|clients2\\.google\\.com|update\\.googleapis\\.com|safebrowsing\\.googleapis\\.com|nel\\.cloudflare\\.com|gvt1\\.com)$"
       }
     ]
   }
