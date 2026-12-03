@@ -28,7 +28,7 @@
         "type": "regexp",
         "operand": "dest.host",
         "sensitive": false,
-        "data": "^(.*\\.)?(openai\\.com|chatgpt\\.com|chatgpt\\.site|chatgpt-team\\.site|accounts\\.google\\.com|www\\.google\\.com|clients2\\.google\\.com|update\\.googleapis\\.com|safebrowsing\\.googleapis\\.com|nel\\.cloudflare\\.com|gvt1\\.com|dl\\.google\\.com)$"
+        "data": "^(.*\\.)?(openai\\.com|chatgpt\\.com|chatgpt\\.site|chatgpt-team\\.site|accounts\\.google\\.com|www\\.google\\.com|clients2\\.google\\.com|update\\.googleapis\\.com|safebrowsing\\.googleapis\\.com|nel\\.cloudflare\\.com|gvt1\\.com|dl\\.google\\.com|github\\.com)$"
       }
     ]
   }
