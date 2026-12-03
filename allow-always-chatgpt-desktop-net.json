@@ -1,5 +1,5 @@
 {
-  "name": "always-allow-chatgpt-desktop-net",
+  "name": "allow-always-chatgpt-desktop-net",
   "description": "ChatGPT desktop app -> OpenAI hosts plus Chromium/Electron background hosts (Google www/accounts/update/safebrowsing/connectivity, Cloudflare NEL) on 80/443 only",
   "enabled": true,
   "precedence": false,
